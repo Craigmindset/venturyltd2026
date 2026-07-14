@@ -1,36 +1,53 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'Automation', href: '#automation' },
-  { label: 'Our Safety', href: '#safety' },
-  { label: 'Contact Us', href: '#contact' },
-]
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "ESG", href: "/esg" },
+  { label: "Safety", href: "/safety" },
+  { label: "Contact Us", href: "/contact" },
+];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname() || "/";
+  const getLinkClass = (href: string) => {
+    const base = "transition-colors text-foreground hover:text-primary";
+    return pathname === href
+      ? `${base} text-primary font-semibold underline underline-offset-4 decoration-primary/50`
+      : base;
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-card border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="#" className="flex-shrink-0">
-            <span className="text-2xl font-bold text-primary">Ventuty</span>
+          <Link href="/" className="flex-shrink-0">
+            <Image
+              src="/ventury.png"
+              alt="Ventuty Nigeria logo"
+              width={150}
+              height={40}
+              className="h-10 w-auto"
+              priority
+            />
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex flex-1 justify-center items-center space-x-10">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-foreground hover:text-primary transition-colors"
+                className={getLinkClass(link.href)}
+                aria-current={pathname === link.href ? "page" : undefined}
               >
                 {link.label}
               </Link>
@@ -77,7 +94,8 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-foreground hover:text-primary transition-colors py-2"
+                    className={`${getLinkClass(link.href)} py-2`}
+                    aria-current={pathname === link.href ? "page" : undefined}
                     onClick={() => setIsOpen(false)}
                   >
                     {link.label}
@@ -89,5 +107,5 @@ export default function Navbar() {
         )}
       </div>
     </nav>
-  )
+  );
 }
