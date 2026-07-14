@@ -1,7 +1,20 @@
 import Link from "next/link"
+import Image from 'next/image'
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { services } from '@/lib/services'
+
+const imageMap: Record<string, string> = {
+  'process-optimization': '/process-optimization.jpg',
+  'alarm-management': '/Alarm-manangement.jpg',
+  'instrument-maintenance': '/instrument-maintenance.jpg',
+  'loop-checking-and-commissioning': '/loop-cheching.jpg',
+  'shutdown-turnaround-and-maintenance-stam': '/STAM.jpg',
+  'factory-acceptance-test-fat-and-site-acceptance-test-sat': '/FAT-site-acceptance.jpg',
+  'field-instrument-installation': '/field-instrument-installation.jpg',
+  'instrument-calibration': '/Instrument Calibration.jpg',
+  'instrument-troubleshooting': '/instrument-troubleshooting.jpg',
+}
 
 export const metadata = {
   title: "Services | Ventuty Nigeria Limited",
@@ -48,17 +61,22 @@ export default function ServicesPage() {
               id={service.slug}
               className="group rounded-3xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="mb-6 flex h-56 items-center justify-center overflow-hidden rounded-3xl bg-slate-900/50 ring-1 ring-border">
-                <span className="text-sm text-muted-foreground">
-                  Image Placeholder
-                </span>
-              </div>
-              <h2 className="text-xl font-semibold text-foreground">
-                {service.title}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                {service.description}
-              </p>
+                <div className="relative mb-6 h-56 overflow-hidden rounded-3xl bg-slate-900/50 ring-1 ring-border">
+                  {imageMap[service.slug] ? (
+                    <Image src={imageMap[service.slug]} alt={service.title} fill className="object-cover" />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">
+                      Image Placeholder
+                    </div>
+                  )}
+                </div>
+
+                <h2 className="text-xl font-semibold text-foreground">
+                  {service.title}
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                  {service.description}
+                </p>
             </article>
           ))}
         </div>
