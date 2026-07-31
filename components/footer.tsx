@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
+import { footerNavGroups } from "@/lib/navigation";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -7,7 +9,7 @@ export default function Footer() {
     <footer id="contact" className="bg-card border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Company Info */}
           <div>
             <h3 className="text-2xl font-bold text-primary mb-4">
@@ -38,6 +40,25 @@ export default function Footer() {
               </a>
             </div>
           </div>
+
+          {footerNavGroups.map((group) => (
+            <div key={group.title}>
+              <h4 className="text-lg font-semibold text-foreground mb-4">
+                {group.title}
+              </h4>
+              <div className="space-y-3">
+                {group.links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="block text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
 
           {/* Address */}
           <div>

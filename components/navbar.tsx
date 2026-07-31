@@ -5,14 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "ESG", href: "/esg" },
-  { label: "Safety", href: "/safety" },
-  { label: "Contact Us", href: "/contact" },
-];
+import { headerNavLinks } from "@/lib/navigation";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,7 +35,7 @@ export default function Navbar() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex flex-1 justify-center items-center space-x-10">
-            {navLinks.map((link) => (
+            {headerNavLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -90,7 +83,7 @@ export default function Navbar() {
               </div>
 
               <div className="flex flex-col space-y-4 p-4">
-                {navLinks.map((link) => (
+                {headerNavLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
